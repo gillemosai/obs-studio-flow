@@ -86,10 +86,25 @@ def carregar_config():
     return cfg
 
 
+CHAVES_DA_PREVIA = ("modo", "fundo", "borda", "espelhar", "desfoque_fundo", "escurecer_fundo")
+
+
 def salvar_config(cfg):
+    """Salva só o que pode ser mudado na janela de prévia, sem apagar edições feitas no arquivo."""
+    atual = {}
+    if os.path.exists(CONFIG):
+        try:
+            with open(CONFIG, encoding="utf-8") as f:
+                atual = json.load(f)
+        except Exception:
+            atual = {}
+    for k in PADRAO:
+        atual.setdefault(k, PADRAO[k])
+    for k in CHAVES_DA_PREVIA:
+        atual[k] = cfg.get(k, atual.get(k))
     try:
         with open(CONFIG, "w", encoding="utf-8") as f:
-            json.dump(cfg, f, indent=2, ensure_ascii=False)
+            json.dump(atual, f, indent=2, ensure_ascii=False)
     except Exception:
         pass
 
@@ -207,14 +222,17 @@ def listar_cameras():
 
 
 def escolher_camera_auto(dispositivo_virtual):
+    """Prefere uma webcam USB externa; a câmera embutida do notebook fica como reserva."""
+    reais = []
     for dev, nome in listar_cameras():
-        if dev == dispositivo_virtual:
-            continue
         low = nome.lower()
-        if "loopback" in low or "virtual" in low or "studio flow" in low or "dummy" in low:
+        if dev == dispositivo_virtual or any(x in low for x in ("loopback", "virtual", "studio flow", "dummy")):
             continue
-        return dev
-    return "0"
+        reais.append((dev, low))
+    for dev, low in reais:
+        if not any(x in low for x in ("integrated", "integrada", "built-in", "internal")):
+            return dev
+    return reais[0][0] if reais else "0"
 
 
 # ---------------------------------------------------------------------------

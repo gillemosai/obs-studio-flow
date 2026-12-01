@@ -20,7 +20,7 @@ sudo apt install -y python3 python3-venv python3-pip v4l2loopback-dkms v4l2loopb
 
 # 2) Câmera virtual permanente: /dev/video10 = Studio Flow Cam, /dev/video11 = OBS Virtual Camera
 echo "▶ Configurando a câmera virtual..."
-echo "options v4l2loopback devices=2 video_nr=${DEV_NUM},$((DEV_NUM+1)) card_label=\"Studio Flow Cam\",\"OBS Virtual Camera\" exclusive_caps=1,1" | \
+echo "options v4l2loopback devices=2 video_nr=${DEV_NUM},$((DEV_NUM+1)) card_label=\"Studio Flow Cam,OBS Virtual Camera\" exclusive_caps=1,1" | \
   sudo tee /etc/modprobe.d/studio-flow-cam.conf >/dev/null
 echo "v4l2loopback" | sudo tee /etc/modules-load.d/studio-flow-cam.conf >/dev/null
 if lsmod | grep -q v4l2loopback; then

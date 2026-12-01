@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-01
+- Matting: a escolha automática da webcam prefere a câmera USB externa à embutida do notebook
+- Matting: ao fechar, salva só as escolhas da prévia e não apaga ajustes feitos no config.json
+- Nome da câmera virtual corrigido ("Studio Flow Cam")
+
 ## 1.2.0 — 2026-11-30
 - Nova identidade visual: logo e ícones do Studio Flow (PNG de 16 a 512 px e .ico para Windows)
 - Fundos separados: cenário e atrás da pessoa, escolhidos no painel do OBS (5 fundos de tecnologia inclusos ou imagem própria)

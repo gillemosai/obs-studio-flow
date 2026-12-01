@@ -60,7 +60,7 @@ WEBCAM=""
 for n in /sys/class/video4linux/video*; do
   [ -e "$n/name" ] || continue
   nome="$(cat "$n/name")"; dev="/dev/$(basename "$n")"
-  if [ "$nome" = "Studio Flow Cam" ]; then WEBCAM="$dev"; break; fi
+  case "$nome" in *"Studio Flow Cam"*) WEBCAM="$dev"; break;; esac
 done
 if [ -z "$WEBCAM" ]; then
   for n in $(ls -d /sys/class/video4linux/video* 2>/dev/null | sort -V); do
@@ -68,9 +68,11 @@ if [ -z "$WEBCAM" ]; then
     idx="$(cat "$n/index" 2>/dev/null || echo 0)"
     case "$nome" in *[Ll]oopback*|*[Vv]irtual*|*"Studio Flow"*|*[Dd]ummy*) continue;; esac
     [ "$idx" = "0" ] || continue          # cada webcam cria 2 dispositivos; o de vídeo é o index 0
+    case "$nome" in *[Ii]ntegrat*|*[Bb]uilt-in*) [ -z "$EMBUTIDA" ] && EMBUTIDA="$dev"; continue;; esac
     WEBCAM="$dev"; break
   done
 fi
+[ -z "$WEBCAM" ] && WEBCAM="$EMBUTIDA"
 echo "[ok] Webcam: ${WEBCAM:-nenhuma encontrada (escolha depois no OBS)}"
 
 # 5) Registra o script e pede para montar o cenário ao abrir o OBS
