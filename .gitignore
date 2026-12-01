@@ -1,0 +1,7 @@
+matting/.venv/
+matting/modelos/
+matting/config.json
+__pycache__/
+# fundos pessoais de cada usuário
+matting/fundos/*
+!matting/fundos/LEIA-ME.txt
