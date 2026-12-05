@@ -17,11 +17,13 @@
 [![Stars](https://img.shields.io/github/stars/gillemosai/obs-studio-flow?style=social)](https://github.com/gillemosai/obs-studio-flow/stargazers)
 [![Último commit](https://img.shields.io/github/last-commit/gillemosai/obs-studio-flow)](https://github.com/gillemosai/obs-studio-flow/commits)
 
-[Instalação](#-instalação) · [Atalhos](#️-atalhos) · [Fundo com IA](#-studio-flow-matting-fundo-com-ia) · [Problemas](#-solução-de-problemas) · [English](#-english)
+[Veja funcionando](#-veja-funcionando) · [Instalação](#-instalação) · [Atalhos](#️-atalhos) · [Fundo com IA](#-studio-flow-matting-fundo-com-ia) · [Problemas](#-solução-de-problemas) · [English](#-english)
 
 © 2026 **Gil Lemos** · [gillemosai.com](https://gillemosai.com)
 
-<img src="docs/teclado-numerico.png" alt="Mapa do teclado numérico: cada tecla coloca a câmera em um layout diferente" width="720">
+<img src="docs/demo-layouts.gif" alt="Animação: a câmera desliza entre os cantos, troca de formato, vai para o lado a lado, tela cheia e o zoom segue o mouse" width="800">
+
+<sub>Prévia dos layouts gerada com a mesma geometria e a mesma animação do script (pessoa ilustrativa no lugar da webcam).</sub>
 
 </div>
 
@@ -45,6 +47,20 @@ O **Studio Flow** resolve isso dentro do próprio OBS, que é gratuito e de cód
 | ⌨️ **Teclado numérico** | Todos os comandos já vêm configurados, e você pode trocar qualquer tecla. |
 | 🎙️ **Voz profissional** | Um clique aplica redução de ruído, compressor e limitador no microfone. |
 | 🪄 **Montagem automática** | O instalador cria as cenas, o fundo e os filtros sozinho. |
+
+## 👀 Veja funcionando
+
+| Câmera no canto (`3`) | Lado a lado (`6`) |
+|---|---|
+| <img src="docs/layout-canto.png" alt="Tela do tutorial com a câmera em círculo no canto inferior direito" width="420"> | <img src="docs/layout-lado-a-lado.png" alt="Tela à esquerda e câmera à direita, com fundo de tecnologia azul" width="420"> |
+| **Embaixo, no centro, formato quadrado (`2` e `/`)** | **Zoom que segue o mouse (`0`)** |
+| <img src="docs/layout-centro.png" alt="Câmera quadrada com cantos arredondados embaixo, no centro" width="420"> | <img src="docs/layout-zoom.png" alt="Tela ampliada 2x no ponto onde está o cursor" width="420"> |
+
+Todas as trocas são animadas (0,6 s por padrão, com os estilos *Suave*, *Elegante* ou *Com mola*). O mapa completo do teclado:
+
+<div align="center">
+<img src="docs/teclado-numerico.png" alt="Mapa do teclado numérico: cada tecla coloca a câmera em um layout diferente" width="640">
+</div>
 
 ## 📥 Instalação
 
