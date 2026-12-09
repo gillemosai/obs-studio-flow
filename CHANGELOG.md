@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2 — 2026-12-09
+- Matting: novo modo **original** (tecla M ou `--modo original`): a câmera passa sem remover o fundo e sem rodar o modelo, para ficar mais rápido ou comparar
+
 ## 1.2.1 — 2026-12-01
 - Matting: a escolha automática da webcam prefere a câmera USB externa à embutida do notebook
 - Matting: ao fechar, salva só as escolhas da prévia e não apaga ajustes feitos no config.json

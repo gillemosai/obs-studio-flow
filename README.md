@@ -148,7 +148,7 @@ Os removedores de fundo comuns usam modelos leves: a borda fica serrilhada, o ca
 - **Cabelo e bordas bem definidos**, com transição suave.
 - **Sem tremedeira:** o modelo usa os quadros anteriores para manter o contorno estável.
 - **Sem borda colorida:** ele recalcula a cor da borda, tirando o reflexo do fundo antigo.
-- **4 modos:** imagem de fundo, desfoque, cor sólida ou verde (para Chroma Key).
+- **5 modos:** imagem de fundo, desfoque, cor sólida, verde (para Chroma Key) ou **original** (câmera sem remover o fundo e sem usar a placa de vídeo, o mais rápido).
 
 Ele lê a webcam, recorta você, coloca o fundo e entrega tudo numa **câmera virtual** (`Studio Flow Cam` no Linux, `OBS Virtual Camera` no Windows) que o OBS enxerga como uma webcam comum.
 

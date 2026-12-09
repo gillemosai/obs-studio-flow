@@ -10,12 +10,15 @@ Funciona em Windows e Linux. Autor: Gil Lemos (@gillemosai) — Licença MIT.
 Modelo RVM: Shanchuan Lin et al. (GPL-3.0) — https://github.com/PeterL1n/RobustVideoMatting
 
 Teclas na janela de prévia:
-  F  troca a imagem de fundo        M  troca o modo (fundo / verde / desfoque / cor)
+  F  troca a imagem de fundo        M  troca o modo (fundo / verde / desfoque / cor / original)
   E  espelha a imagem               B  liga/desliga a prévia ampliada
   D  desfoque do fundo (efeito de câmera profissional)
   S  escurece o fundo (você fica em destaque)
   + / -  borda mais firme / mais suave
   Q ou ESC  fecha
+
+Modo "original": a câmera passa direto, sem remover o fundo e sem usar o modelo
+(não gasta placa de vídeo, é o mais rápido). Use: --modo original
 """
 import argparse
 import glob
@@ -44,7 +47,7 @@ IS_LINUX = platform.system() == "Linux"
 
 URL_BASE = "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/"
 MODELOS = {"rapido": "mobilenetv3", "maximo": "resnet50"}
-MODOS = ["fundo", "verde", "desfoque", "cor"]
+MODOS = ["fundo", "verde", "desfoque", "cor", "original"]
 
 PADRAO = {
     "camera": "auto",
@@ -301,7 +304,8 @@ class Compositor:
         if caminho not in self.fundos:
             self.fundos.insert(0, caminho)
         self.idx = self.fundos.index(caminho)
-        self.cfg["modo"] = "fundo"
+        if self.cfg["modo"] != "original":  # no modo original o fundo escolhido só fica guardado
+            self.cfg["modo"] = "fundo"
         self.carregar_fundo()
         log(f"Fundo escolhido no OBS: {os.path.basename(caminho)}")
 
@@ -339,6 +343,8 @@ def qualidade_auto(w, h):
 
 
 def processar_quadro(modelo, rec, rgb, cfg, comp, dev, dtype, ratio):
+    if cfg["modo"] == "original":  # sem recorte: devolve a câmera como veio (mais rápido)
+        return rgb, rec
     src = para_tensor(rgb, dev, dtype)
     with torch.inference_mode():
         fgr, pha, *rec = modelo(src, *rec, ratio)
